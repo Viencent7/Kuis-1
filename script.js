@@ -1,87 +1,91 @@
-/* Sign Up */
-const inputForm = document.getElementById("signup-form")
-const warning = document.getElementById("warning")
+/* Sign up */
+const signupForm = document.getElementById("signup-form");
+if (signupForm) {
+  const warning = document.getElementById("warning");
 
-inputForm.addEventListener('submit', function(e) {
-    e.preventDefault()
+  signupForm.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-    const nama = document.getElementById('namaLengkap').value.trim()
-    const noTelp = document.getElementById('phone').value.trim()
-    const email = document.getElementById('email').value.trim()
-    const password = document.getElementById('password').value
-    const confirmPassword = document.getElementById('confirmPassword').value
+    const nama = document.getElementById("namaLengkap").value.trim();
+    const noTelp = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
 
-    warning.innerHTML = ''
+    warning.innerHTML = "";
 
-    // Validasi input kosong
     if (!nama || !noTelp || !email || !password || !confirmPassword) {
-        showError('Semua kolom harus diisi!')
-        return
+      showError("Semua kolom harus diisi!");
+      return;
     }
 
-    // Validasi email sederhana
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-        showError('Format email tidak valid!')
-        return
+      showError("Format email tidak valid!");
+      return;
     }
 
-    // Validasi password panjang minimal 8
+
     if (password.length < 8) {
-        showError('Kata sandi minimal 8 karakter!')
-        return
+      showError("Kata sandi minimal 8 karakter!");
+      return;
     }
 
-    // Password dan konfirmasi harus sama
     if (password !== confirmPassword) {
-        showError('Kata sandi dan konfirmasi tidak sama!')
-        return
+      showError("Kata sandi dan konfirmasi tidak sama!");
+      return;
     }
 
-    // Validasi nama (3–32 karakter, tidak boleh angka)
     if (nama.length < 3 || nama.length > 32 || /\d/.test(nama)) {
-        showError('Nama lengkap harus 3–32 karakter dan tidak boleh mengandung angka!')
-        return
+      showError("Nama lengkap harus 3–32 karakter dan tidak boleh mengandung angka!");
+      return;
     }
 
-    // Validasi nomor HP (awal 08, hanya angka, 10–16 digit)
     if (!/^08\d{8,14}$/.test(noTelp)) {
-        showError('Nomor handphone harus diawali 08 dan panjang 10–16 digit!')
-        return
+      showError("Nomor handphone harus diawali 08 dan panjang 10–16 digit!");
+      return;
     }
 
-    // Jika semua lolos
-    warning.style.display = "block"
-    warning.style.color = 'green'
-    warning.innerHTML = 'Registrasi berhasil!'
-})
+    warning.style.display = "block";
+    warning.style.color = "green";
+    warning.innerHTML = "Registrasi berhasil!";
 
-function showError(message) {
-    warning.style.display = "block"
-    warning.style.color = "red"
-    warning.innerHTML = message
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("userPassword", password);
+  });
+
+  function showError(message) {
+    warning.style.display = "block";
+    warning.style.color = "red";
+    warning.innerHTML = message;
+  }
 }
 
+/* Login. */
+const loginForm = document.getElementById("loginForm");
+if (loginForm) {
+  loginForm.addEventListener("submit", function (e) {
+    e.preventDefault();
 
-/* Log in */
-document.getElementById("loginForm").addEventListener("submit", function(e) {
-  e.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const message = document.getElementById("message");
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value.trim();
-  const message = document.getElementById("message");
+    const savedEmail = localStorage.getItem("userEmail");
+    const savedPassword = localStorage.getItem("userPassword");
 
-  if (email === "test@gmail.com" && password === "123") {
-    message.style.color = "green";
-    message.textContent = "Login berhasil!";
-    setTimeout(() => {
-      window.location.href = "index.html";
-    }, 1000);
-  } else {
-    message.style.color = "red";
-    message.textContent = "Email atau password salah!";
-  }
-});
+    if (email === savedEmail && password === savedPassword) {
+      message.style.color = "green";
+      message.textContent = "Login berhasil!";
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 1000);
+    } else {
+      message.style.color = "red";
+      message.textContent = "Email atau password salah!";
+    }
+  });
+}
 
 /* Form-Mobil*/
 let premiMobil = 0;
@@ -106,7 +110,6 @@ function hitungPremiMobil() {
     return;
   }
 
-  // Hitung langsung ke premiMobil (atau gunakan variable sementara lalu assign)
   if (umur >= 0 && umur <= 3) premiMobil = 0.025 * harga;
   else if (umur > 3 && umur <= 5) premiMobil = (harga < 200000000) ? 0.04 * harga : 0.03 * harga;
   else if (umur > 5) premiMobil = 0.05 * harga;
