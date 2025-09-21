@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembelian Asuransi Kesehatan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="images/logo-removebg-preview.png" class="logo-img">Leafsurance
+    </a>
+    <nav class="navbar">
+      <div class="navbar-menu">
+        <a href="index.html" class="active">Home</a>
+      </div>
+      <div class="navbar-login">
+        <a href="logout.html">Log out</a>
+      </div>
+    </nav>
+  </header>
+
+  <form id="formKesehatan">
+    <h1>Pembelian Asuransi Kesehatan</h1>
+
+    <label for="nama">Nama Lengkap (sesuai KTP)</label>
+    <input type="text" id="nama" required>
+
+    <label for="tanggalLahir">Tanggal Lahir</label>
+    <input type="date" id="tanggalLahir" required>
+
+    <label for="pekerjaan">Pekerjaan</label>
+    <input type="text" id="pekerjaan" required>
+
+    <label for="merokok">Merokok</label>
+    <select id="merokok" required>
+      <option value="">--Pilih--</option>
+      <option value="1">Ya</option>
+      <option value="0">Tidak</option>
+    </select>
+
+    <label for="hipertensi">Riwayat Hipertensi</label>
+    <select id="hipertensi" required>
+      <option value="">--Pilih--</option>
+      <option value="1">Ya</option>
+      <option value="0">Tidak</option>
+    </select>
+
+    <label for="diabetes">Diabetes</label>
+    <select id="diabetes" required>
+      <option value="">--Pilih--</option>
+      <option value="1">Ya</option>
+      <option value="0">Tidak</option>
+    </select>
+
+    <div class="btn-group">
+      <button type="button" onclick="hitungPremiKesehatan()">Hitung Premi</button>
+      <br><br>
+<button type="button" id="checkoutKesehatan" onclick="checkout('Asuransi Kesehatan','Kesehatan',premiKesehatan)" disabled>Checkout</button>
+
+    </div>
+
+    <h3 id="hasilPremi"></h3>
+  </form>
+
+  <script src="script.js"></script>
+</body>
+</html>

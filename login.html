@@ -1,0 +1,50 @@
+  <!DOCTYPE html>
+  <html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace Asuransi - Login</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="header">
+      <a href="index.html" class="logo">
+        <img src="images/logo-removebg-preview.png" class="logo-img">Leafsurance
+      </a>
+      <i class='bx bx-menu' id="menu-icon"></i>
+      <nav class="navbar">
+        <div class="navbar-menu">
+          <a href="index.html" class="active">Home</a>
+          <a href="asuransi-kesehatan.html">Asuransi Kesehatan</a>
+          <a href="asuransi-jiwa.html">Asuransi Jiwa</a>
+          <a href="asuransi-mobil.html">Asuransi Mobil</a>
+        </div>
+        <div class="navbar-login">
+          <a href="signUp.html">Sign Up</a>
+        </div>
+      </nav>
+    </header>
+
+    <form id="loginForm">
+      <div class="container">
+        <h1>Login</h1>
+
+        <label for="email"><b>Email</b></label>
+        <input type="text" id="email" placeholder="Masukkan Email" required>
+
+        <label for="password"><b>Password</b></label>
+        <input type="password" id="password" placeholder="Masukkan Password" required>
+
+        <button type="submit">Login</button>
+        <p id="message"></p>
+      </div>
+
+      <div class="container-daftar">
+        <span>Belum memiliki akun?</span>
+        <button type="button" class="daftar" onclick="window.location.href='signUp.html'">Daftar Sekarang</button>
+      </div>
+    </form>
+
+    <script src="script.js"></script>
+  </body>
+  </html>

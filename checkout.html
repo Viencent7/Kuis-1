@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout Asuransi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="images/logo-removebg-preview.png" class="logo-img">Leafsurance
+    </a>
+    <nav class="navbar">
+      <div class="navbar-menu">
+        <a href="index.html">Home</a>
+      </div>
+      <div class="navbar-login">
+        <a href="logout.html">Log out</a>
+      </div>
+    </nav>
+  </header>
+
+  <form id="formCheckout">
+    <h1>Checkout Asuransi</h1>
+
+    <p><strong>Produk:</strong> <span id="produk"></span></p>
+    <p><strong>Harga Premi:</strong> Rp <span id="premi"></span></p>
+
+    <label for="metode">Pilih Metode Pembayaran:</label>
+    <select id="metode" required>
+      <option value="">-- Pilih --</option>
+      <option value="transfer">Transfer Bank</option>
+      <option value="ewallet">E-Wallet</option>
+      <option value="kartu">Kartu Kredit</option>
+    </select>
+
+    <button type="submit">Bayar</button>
+  </form>
+
+  <script src="script.js"></script>
+</body>
+</html>
